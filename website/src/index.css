@@ -5,23 +5,25 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-obsidian: #0b0d10;
-  --color-charcoal: #14181f;
-  --color-amber-sunset: #d97f36;
-  --color-amber-highlight: #e8964e;
-  --color-ink-primary: #f1f3f5;
-  --color-ink-secondary: #a4acb8;
-  --color-ink-muted: #76808f;
+  /* Warm Golden-Hour Los Santos Palette */
+  --color-espresso: #110c08;
+  --color-mahogany: #19110b;
+  --color-sunset-orange: #e0611b;
+  --color-sunset-amber: #f59226;
+  --color-sunset-gold: #ffbe5c;
+  --color-ink-cream: #fbf2e1;
+  --color-ink-sand: #c9b89f;
+  --color-ink-taupe: #94816a;
 }
 
 :root {
   color-scheme: dark;
-  background-color: #0b0d10;
-  color: #f1f3f5;
+  background-color: #110c08;
+  color: #fbf2e1;
 }
 
 html {
-  background: linear-gradient(180deg, #0b0d10 0%, #0f1318 45%, #14181f 100%);
+  background: linear-gradient(180deg, #110c08 0%, #17100a 48%, #1d140c 100%);
   min-height: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: 4.5rem;
@@ -30,29 +32,31 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  background: linear-gradient(180deg, #0b0d10 0%, #0d1016 35%, #11151c 70%, #14181f 100%);
+  background: linear-gradient(180deg, #110c08 0%, #150e09 35%, #19110b 70%, #1c130c 100%);
   background-attachment: fixed;
-  color: var(--color-ink-primary);
+  color: var(--color-ink-cream);
   overflow-x: hidden;
 }
 
-/* Raw 35mm film grain layer */
+/* Warm 35mm film grain */
 .film-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
-  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+  opacity: 0.045;
   mix-blend-mode: overlay;
   pointer-events: none;
 }
 
-/* Subtle diagonal scanline edge rule */
-.hazard-rule {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(217, 127, 54, 0.25) 0,
-    rgba(217, 127, 54, 0.25) 1px,
-    transparent 1px,
-    transparent 8px
-  );
+/* Vibrant California sunset title gradient */
+.text-sunset-gradient {
+  background: linear-gradient(180deg, #ffd480 0%, #f59226 52%, #d95516 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle horizontal sunset horizon band */
+.sunset-rule {
+  background: linear-gradient(90deg, #d95516 0%, #f59226 48%, #ffd480 100%);
 }
 
 /* Reveal transition */
@@ -87,20 +91,20 @@ body {
   }
 }
 
-/* Razor-sharp dark scrollbar */
+/* Warm razor-sharp scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0d10;
+  background: #110c08;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #272e3a;
+  background: #3d2a1b;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #d97f36;
+  background: #f59226;
 }

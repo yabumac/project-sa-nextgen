@@ -77,7 +77,6 @@ export interface ContributorRole {
  */
 export const LINKS = {
   discord: 'https://discord.gg/bsQFNCyw',
-  githubOrg: 'https://github.com/yabumac',
   githubRepo: 'https://github.com/yabumac/project-sa-nextgen',
   contributing: 'https://github.com/yabumac/project-sa-nextgen#contributing',
   architectureDocs: 'https://github.com/yabumac/project-sa-nextgen/tree/main/docs',

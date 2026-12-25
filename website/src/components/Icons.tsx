@@ -2,19 +2,72 @@ interface BrandMarkProps {
   className?: string;
 }
 
-export function BrandMark({ className = 'w-8 h-8' }: BrandMarkProps) {
+/**
+ * Original clean-room SA: NextGen sunset emblem (no Rockstar trademarks).
+ */
+export function BrandMark({ className = 'w-9 h-9' }: BrandMarkProps) {
   return (
     <svg
-      viewBox="0 0 36 36"
+      viewBox="0 0 40 40"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
     >
-      <rect x="0.75" y="0.75" width="34.5" height="34.5" fill="#0b0d10" stroke="rgba(255,255,255,0.2)" strokeWidth="1.5" />
-      <rect x="0" y="0" width="36" height="2.5" fill="#d97f36" />
-      <path d="M8 23.2H15.2V19.6H8V11.2H17.4V14.2H11.2V16.6H18.4V26.2H8V23.2Z" fill="#f1f3f5" />
-      <path d="M20.2 11.2H28V26.2H24.8V21.4H23.4V26.2H20.2V11.2ZM23.4 14.2V18.4H24.8V14.2H23.4Z" fill="#f1f3f5" />
+      <defs>
+        <linearGradient id="sa-sunset-bg" x1="0" y1="0" x2="0" y2="40" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#ffd166" />
+          <stop offset="45%" stopColor="#f59226" />
+          <stop offset="82%" stopColor="#c94a14" />
+          <stop offset="100%" stopColor="#1e120b" />
+        </linearGradient>
+      </defs>
+      {/* Sharp framed sunset badge */}
+      <rect x="0.75" y="0.75" width="38.5" height="38.5" fill="url(#sa-sunset-bg)" stroke="#110c08" strokeWidth="1.5" />
+      <rect x="1.5" y="1.5" width="37" height="37" fill="none" stroke="rgba(255,220,160,0.45)" strokeWidth="1" />
+      {/* Dark lower horizon silhouette bar */}
+      <rect x="1" y="29" width="38" height="10" fill="#140c08" />
+      {/* Retro sun horizontal cuts */}
+      <rect x="1" y="15" width="38" height="1.2" fill="#140c08" fillOpacity="0.22" />
+      <rect x="1" y="19" width="38" height="1.4" fill="#140c08" fillOpacity="0.28" />
+      <rect x="1" y="23.5" width="38" height="1.7" fill="#140c08" fillOpacity="0.35" />
+      {/* Bold original stencil-cut SA monogram with hard shadow */}
+      <text
+        x="20"
+        y="25.5"
+        textAnchor="middle"
+        fill="#140c08"
+        fontFamily="'Barlow Condensed', 'Arial Narrow', sans-serif"
+        fontWeight="900"
+        fontSize="23"
+        letterSpacing="0.5"
+      >
+        SA
+      </text>
+      <text
+        x="19.2"
+        y="24.5"
+        textAnchor="middle"
+        fill="#fbf2e1"
+        fontFamily="'Barlow Condensed', 'Arial Narrow', sans-serif"
+        fontWeight="900"
+        fontSize="23"
+        letterSpacing="0.5"
+      >
+        SA
+      </text>
+      <text
+        x="20"
+        y="36.2"
+        textAnchor="middle"
+        fill="#ffbe5c"
+        fontFamily="'JetBrains Mono', monospace"
+        fontWeight="600"
+        fontSize="5.4"
+        letterSpacing="1.6"
+      >
+        NEXTGEN
+      </text>
     </svg>
   );
 }
