@@ -71,11 +71,12 @@ export interface ContributorRole {
 }
 
 /**
- * Discord invite is a placeholder—replace once the Discord server is live.
- * GitHub links point to https://github.com/yabumac/project-sa-nextgen.
+ * Community links for Project SA: NextGen.
+ * GitHub: https://github.com/yabumac/project-sa-nextgen
+ * Discord: https://discord.gg/bsQFNCyw
  */
 export const LINKS = {
-  discord: 'https://discord.gg/project-sa-nextgen',
+  discord: 'https://discord.gg/bsQFNCyw',
   githubOrg: 'https://github.com/yabumac',
   githubRepo: 'https://github.com/yabumac/project-sa-nextgen',
   contributing: 'https://github.com/yabumac/project-sa-nextgen#contributing',

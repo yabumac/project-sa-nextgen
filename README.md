@@ -55,7 +55,7 @@ Contributors inspecting legacy formats locally (never committed to Git) can inst
 ## Community Links
 
 - **GitHub:** https://github.com/yabumac/project-sa-nextgen
-- **Discord:** _Add invite link here and in `website/src/data/site.ts`_
+- **Discord:** https://discord.gg/bsQFNCyw
 
 ## Legal Notice
 

@@ -25,4 +25,4 @@ npm run preview
 
 ## Updating Community Links
 
-Update `LINKS.discord` in [`src/data/site.ts`](src/data/site.ts) once your Discord invite link is ready.
+Community links (GitHub and Discord) live in `LINKS` inside [`src/data/site.ts`](src/data/site.ts).
