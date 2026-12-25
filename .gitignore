@@ -11,6 +11,22 @@
 *.ogg
 game_files/
 
+# Unreal Engine 5 generated caches & IDE files
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+.vs/
+*.VC.db
+*.opensdf
+*.opendb
+*.sdf
+*.sln
+*.suo
+*.xcodeproj
+*.xcworkspace
+
 # Dependencies & build output
 node_modules/
 dist/

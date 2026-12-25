@@ -1,0 +1,171 @@
+{
+  "id": "savanna_nextgen",
+  "sa_internal_name": "savanna",
+  "real_world_ref": "Early-1960s American full-size four-door hardtop lowrider cruiser (inspired proportions, completely unbadged).",
+  "chaos_handling": {
+    "mass_kg": 1765,
+    "drag_coef": 0.44,
+    "center_of_mass_offset": {
+      "x": 8.0,
+      "y": 0.0,
+      "z": -18.0
+    },
+    "suspension_stiffness": {
+      "front": 26500,
+      "rear": 23000,
+      "max_raise_cm": 11.0,
+      "max_drop_cm": 10.5
+    },
+    "max_rpm": 5600,
+    "gear_ratios": [2.85, 1.82, 1.28, 1.0, 0.82],
+    "reverse_ratio": 2.6,
+    "final_drive_ratio": 3.36,
+    "drive_bias": 1.0
+  },
+  "pbr_materials": {
+    "body_primary": {
+      "material_instance": "/Game/Vehicles/Savanna/Materials/MI_Savanna_BodyPaint",
+      "metallic": 0.82,
+      "roughness_default": 0.18,
+      "clearcoat": 1.0,
+      "texture_resolution": 4096,
+      "notes": "Two-tone flake paint layer supporting primary and lower-panel secondary tint."
+    },
+    "trim_chrome": {
+      "material_instance": "/Game/Vehicles/Shared/Materials/MI_AgedChrome",
+      "metallic": 1.0,
+      "roughness_default": 0.12,
+      "texture_resolution": 2048
+    },
+    "glass_tinted": {
+      "material_instance": "/Game/Vehicles/Shared/Materials/MI_AutoGlass",
+      "metallic": 0.0,
+      "roughness_default": 0.06,
+      "texture_resolution": 1024
+    },
+    "interior_vinyl": {
+      "material_instance": "/Game/Vehicles/Savanna/Materials/MI_Savanna_Interior",
+      "metallic": 0.0,
+      "roughness_default": 0.62,
+      "texture_resolution": 2048
+    },
+    "tire_rubber": {
+      "material_instance": "/Game/Vehicles/Shared/Materials/MI_TireWhitewall",
+      "metallic": 0.0,
+      "roughness_default": 0.78,
+      "texture_resolution": 2048
+    }
+  },
+  "mod_slots": {
+    "front_bumper": {
+      "socket_name": "sock_bumper_front",
+      "default_option": "stock_chrome",
+      "options": [
+        {
+          "id": "stock_chrome",
+          "label": "Stock Chrome Bumper",
+          "mass_delta_kg": 0,
+          "mesh_path": "/Game/Vehicles/Savanna/Mods/SM_BumperF_Stock"
+        },
+        {
+          "id": "slammer_smooth",
+          "label": "Smoothed Custom Bumper",
+          "mass_delta_kg": -6.5,
+          "mesh_path": "/Game/Vehicles/Savanna/Mods/SM_BumperF_Custom"
+        }
+      ]
+    },
+    "rear_bumper": {
+      "socket_name": "sock_bumper_rear",
+      "default_option": "stock_chrome",
+      "options": [
+        {
+          "id": "stock_chrome",
+          "label": "Stock Chrome Bumper",
+          "mass_delta_kg": 0,
+          "mesh_path": "/Game/Vehicles/Savanna/Mods/SM_BumperR_Stock"
+        },
+        {
+          "id": "continental_kit",
+          "label": "Extended Tail Bumper",
+          "mass_delta_kg": 18.0,
+          "mesh_path": "/Game/Vehicles/Savanna/Mods/SM_BumperR_Extended"
+        }
+      ]
+    },
+    "spoiler": {
+      "socket_name": "sock_spoiler_trunk",
+      "default_option": "none",
+      "options": [
+        {
+          "id": "none",
+          "label": "No Spoiler",
+          "mass_delta_kg": 0
+        },
+        {
+          "id": "subtle_lip",
+          "label": "Body-Color Deck Lip",
+          "mass_delta_kg": 2.4,
+          "mesh_path": "/Game/Vehicles/Savanna/Mods/SM_Spoiler_Lip"
+        }
+      ]
+    },
+    "exhaust": {
+      "socket_name": "sock_exhaust_dual",
+      "default_option": "stock_single",
+      "options": [
+        {
+          "id": "stock_single",
+          "label": "Stock Single Pipe",
+          "mass_delta_kg": 0,
+          "mesh_path": "/Game/Vehicles/Savanna/Mods/SM_Exhaust_Stock"
+        },
+        {
+          "id": "dual_chrome_tips",
+          "label": "Dual Chrome Straight Tips",
+          "mass_delta_kg": 4.2,
+          "mesh_path": "/Game/Vehicles/Savanna/Mods/SM_Exhaust_Dual"
+        }
+      ]
+    },
+    "wheels": {
+      "socket_names": ["wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"],
+      "default_option": "wire_spoke_14",
+      "radius_cm_range": {
+        "min": 31.0,
+        "max": 42.0
+      },
+      "camber_deg_range": {
+        "min": -6.0,
+        "max": 2.0
+      },
+      "options": [
+        {
+          "id": "wire_spoke_14",
+          "label": "14-inch Wire Spoke (Whitewall)",
+          "mass_delta_kg": 0,
+          "mesh_path": "/Game/Vehicles/Shared/Wheels/SM_Wheel_Wire14"
+        },
+        {
+          "id": "five_slot_mag",
+          "label": "15-inch Five-Slot Mag",
+          "mass_delta_kg": -4.0,
+          "mesh_path": "/Game/Vehicles/Shared/Wheels/SM_Wheel_SlotMag15"
+        }
+      ]
+    },
+    "paint_layers": {
+      "max_layers": 3,
+      "supports_two_tone": true,
+      "supports_livery": true,
+      "finishes": ["gloss", "metallic", "pearlescent", "satin", "matte", "chrome"]
+    },
+    "hydraulic_system": {
+      "supported": true,
+      "corner_independent": true,
+      "max_lift_cm": 34.0,
+      "default_installed": false,
+      "hop_impulse_kn": 42.0
+    }
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yabumac/project-sa-nextgen/engine/garage/vehicle_schema.json",
+  "title": "Project SA: NextGen UE5 Vehicle Contract",
+  "description": "Clean-room JSON schema defining a vehicle's identity, Chaos Vehicles physics tuning, PBR material slots, and garage customization slots for Unreal Engine 5.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "sa_internal_name",
+    "real_world_ref",
+    "chaos_handling",
+    "pbr_materials",
+    "mod_slots"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Unique lowercase snake_case asset identifier within UE5 (e.g., savanna_nextgen)."
+    },
+    "sa_internal_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Original internal vehicle lookup key (e.g., savanna) resolved against the user's legal install at runtime."
+    },
+    "real_world_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Real-world automotive design inspiration note. Vehicles must remain unbadged original/permission-cleared models."
+    },
+    "chaos_handling": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Unreal Engine 5 Chaos Vehicles physics parameters (metric units except offsets in UE5 cm).",
+      "required": [
+        "mass_kg",
+        "drag_coef",
+        "center_of_mass_offset",
+        "suspension_stiffness",
+        "max_rpm",
+        "gear_ratios",
+        "drive_bias"
+      ],
+      "properties": {
+        "mass_kg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 25000
+        },
+        "drag_coef": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2.5
+        },
+        "center_of_mass_offset": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Offset in UE5 centimeters (X forward, Y right, Z up).",
+          "required": ["x", "y", "z"],
+          "properties": {
+            "x": { "type": "number" },
+            "y": { "type": "number" },
+            "z": { "type": "number" }
+          }
+        },
+        "suspension_stiffness": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Spring rate (N/m) per axle, plus optional travel bounds in cm.",
+          "required": ["front", "rear"],
+          "properties": {
+            "front": { "type": "number", "exclusiveMinimum": 0 },
+            "rear": { "type": "number", "exclusiveMinimum": 0 },
+            "max_raise_cm": { "type": "number", "minimum": 0 },
+            "max_drop_cm": { "type": "number", "minimum": 0 }
+          }
+        },
+        "max_rpm": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 20000
+        },
+        "gear_ratios": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "description": "Forward gear ratios ordered from 1st gear to top gear."
+        },
+        "reverse_ratio": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "final_drive_ratio": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "drive_bias": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Torque distribution bias: 0.0 = pure FWD, 0.5 = balanced AWD, 1.0 = pure RWD."
+        }
+      }
+    },
+    "pbr_materials": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "Map of UE5 material slot names to clean-room PBR material contracts (no legacy .txd references).",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["material_instance", "metallic", "roughness_default", "texture_resolution"],
+        "properties": {
+          "material_instance": {
+            "type": "string",
+            "pattern": "^/Game/",
+            "description": "UE5 virtual asset path to the master/instance material."
+          },
+          "metallic": { "type": "number", "minimum": 0, "maximum": 1 },
+          "roughness_default": { "type": "number", "minimum": 0, "maximum": 1 },
+          "clearcoat": { "type": "number", "minimum": 0, "maximum": 1 },
+          "texture_resolution": {
+            "type": "integer",
+            "enum": [512, 1024, 2048, 4096]
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "mod_slots": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Garage customization slots mapped to UE5 skeletal mesh sockets.",
+      "required": [
+        "front_bumper",
+        "rear_bumper",
+        "spoiler",
+        "exhaust",
+        "wheels",
+        "paint_layers",
+        "hydraulic_system"
+      ],
+      "properties": {
+        "front_bumper": { "$ref": "#/$defs/partSlot" },
+        "rear_bumper": { "$ref": "#/$defs/partSlot" },
+        "spoiler": { "$ref": "#/$defs/partSlot" },
+        "exhaust": { "$ref": "#/$defs/partSlot" },
+        "wheels": { "$ref": "#/$defs/wheelSlot" },
+        "paint_layers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["max_layers", "supports_two_tone", "supports_livery", "finishes"],
+          "properties": {
+            "max_layers": { "type": "integer", "minimum": 1, "maximum": 8 },
+            "supports_two_tone": { "type": "boolean" },
+            "supports_livery": { "type": "boolean" },
+            "finishes": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "enum": ["gloss", "metallic", "matte", "satin", "pearlescent", "chrome"]
+              }
+            }
+          }
+        },
+        "hydraulic_system": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["supported", "corner_independent", "max_lift_cm", "default_installed"],
+          "properties": {
+            "supported": { "type": "boolean" },
+            "corner_independent": { "type": "boolean" },
+            "max_lift_cm": { "type": "number", "minimum": 0, "maximum": 60 },
+            "default_installed": { "type": "boolean" },
+            "hop_impulse_kn": { "type": "number", "minimum": 0 }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "partOption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "mass_delta_kg"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "label": { "type": "string", "minLength": 1 },
+        "mass_delta_kg": { "type": "number" },
+        "mesh_path": { "type": "string", "pattern": "^/Game/" }
+      }
+    },
+    "partSlot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["socket_name", "default_option", "options"],
+      "properties": {
+        "socket_name": { "type": "string", "minLength": 1 },
+        "default_option": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/partOption" }
+        }
+      }
+    },
+    "wheelSlot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["socket_names", "default_option", "radius_cm_range", "options"],
+      "properties": {
+        "socket_names": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 6,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "default_option": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "radius_cm_range": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min", "max"],
+          "properties": {
+            "min": { "type": "number", "exclusiveMinimum": 0 },
+            "max": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "camber_deg_range": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min", "max"],
+          "properties": {
+            "min": { "type": "number" },
+            "max": { "type": "number" }
+          }
+        },
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/partOption" }
+        }
+      }
+    }
+  }
+}

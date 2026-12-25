@@ -8,24 +8,36 @@ An open-source, community-driven, non-commercial total remake of *Grand Theft Au
 
 ```text
 .
+├── CONTRIBUTING.md             # 3-step onboarding for Python, Blender, and UE5
+├── LICENSE                     # MIT License (original code/tools only)
 ├── docs/
 │   ├── VISION.md               # Core direction and design scope
-│   └── LEGAL.md                # Hard asset boundary rules
+│   ├── LEGAL.md                # Hard asset boundary rules
+│   └── UE5_SETUP.md            # UE5 folder layout, ignores & Git LFS rules
+├── engine/
+│   └── garage/
+│       ├── vehicle_schema.json # UE5 Chaos Vehicles & mod-slot contract
+│       └── examples/
+│           └── savanna_nextgen.json
 ├── tools/
 │   └── asset-extractor/        # Read-only Python CLI tools for legal local installs
 │       ├── verify_install.py
+│       ├── read_img.py
+│       ├── test_read_img.py
 │       ├── requirements.txt
 │       └── README.md
 ├── website/                    # Contributor landing page (React + TypeScript + Vite + Tailwind v4)
-└── .gitignore                  # Blocks *.img, *.txd, *.dff, *.col, *.ifp, *.scm, *.exe, *.asi, *.wav, *.ogg, game_files/
+└── .gitignore                  # Blocks GTA SA copyrighted files + UE5 caches + build artifacts
 ```
 
 ## Quick Start
 
-### 1. Verify Your Legal PC 1.0 Install (Read-Only)
+### 1. Verify Your Legal PC 1.0 Install & Inspect `gta3.img` (Read-Only)
 
 ```bash
 python tools/asset-extractor/verify_install.py "C:\Path\To\GTA San Andreas"
+python tools/asset-extractor/read_img.py "C:\Path\To\GTA San Andreas\models\gta3.img" --filter .dff --limit 20
+python -m unittest discover -s tools/asset-extractor -p "test_*.py" -v
 ```
 
 Pass `--no-hash` for a quick existence/size check without SHA-256 hashing. See [`tools/asset-extractor/README.md`](tools/asset-extractor/README.md).
@@ -42,9 +54,10 @@ For Vercel deployment, import this repository and set **Root Directory** to `web
 
 ## Contributing
 
-1. Read [`docs/VISION.md`](docs/VISION.md) and [`docs/LEGAL.md`](docs/LEGAL.md) before opening a PR.
-2. Never commit extracted or copyrighted game archives, audio, scripts, or executables.
-3. Grab an open issue labeled **`good first issue`** on [GitHub Issues](https://github.com/yabumac/project-sa-nextgen/issues) and share your work with the team.
+1. Read [`CONTRIBUTING.md`](CONTRIBUTING.md), [`docs/VISION.md`](docs/VISION.md), and [`docs/LEGAL.md`](docs/LEGAL.md) before opening a PR.
+2. Never commit extracted or copyrighted game archives, audio, scripts, executables, or UE5 cache directories.
+3. Engine target is **Unreal Engine 5**—see [`docs/UE5_SETUP.md`](docs/UE5_SETUP.md) for layout, ignores, and Git LFS rules.
+4. Grab an open issue labeled **`good first issue`** on [GitHub Issues](https://github.com/yabumac/project-sa-nextgen/issues) and share your work in Discord.
 
 ### 3D Asset Bridge (Blender 4.2+)
 

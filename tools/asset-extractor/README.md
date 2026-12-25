@@ -1,58 +1,46 @@
-# Asset Extractor — Install Verifier
+# Asset Extractor — Read-Only Tooling
 
 Read-only Python 3 CLI tooling for inspecting a user's legally purchased copy of *Grand Theft Auto: San Andreas* (PC 1.0).
 
 ## Hard Legal Guarantee
 
-`verify_install.py` **never** copies, extracts, modifies, creates, or deletes any file in your game directory. Do **not** place game files inside this repository; the root `.gitignore` blocks `.img`, `.txd`, `.dff`, `.col`, `.ifp`, `.scm`, `.exe`, `.asi`, `.wav`, `.ogg`, and `game_files/`.
+Tools in this directory **never** extract, copy, modify, create, or delete any file in your game directory. Do **not** place game files inside this repository; the root `.gitignore` blocks `.img`, `.txd`, `.dff`, `.col`, `.ifp`, `.scm`, `.exe`, `.asi`, `.wav`, `.ogg`, and `game_files/`.
 
 ## Requirements
 
-- **Python 3.9+** (standard library only — `requirements.txt` has no external runtime dependencies)
+- **Python 3.9+** (standard library only — zero third-party runtime dependencies)
 
-## Usage
+## 1. Verify Legal Install (`verify_install.py`)
 
 ```bash
 python tools/asset-extractor/verify_install.py "C:\Path\To\GTA San Andreas"
 ```
 
-### Options
+Options:
+- `--no-hash` — Skip SHA-256 hashing and report sizes only.
+- `--indent N` — JSON indentation level (default `2`; `0` for compact output).
 
-- `--no-hash` — Skip SHA-256 hashing and report file existence and byte sizes only (faster on HDDs).
-- `--indent N` — Control JSON output indentation (default `2`; pass `0` for single-line output).
+Exit codes: `0` when all required targets exist cleanly, `1` when missing or unreadable.
 
-### Verified Targets
+## 2. Inspect VER2 Archive Directory (`read_img.py`)
 
-| Relative Path | Type | Purpose |
-| --- | --- | --- |
-| `models/gta3.img` | File | Core world and vehicle archive presence |
-| `audio/SFX` | Directory | Sound effects bank directory |
-| `audio/streams` | Directory | Radio & voice stream directory |
-| `data/script/main.scm` | File | Compiled mission script reference |
+Lists internal filenames, sector/byte offsets, and byte sizes from a legal `models/gta3.img` archive in **strictly read-only** mode:
 
-### Exit Codes
+```bash
+python tools/asset-extractor/read_img.py "C:\Path\To\GTA San Andreas\models\gta3.img"
+python tools/asset-extractor/read_img.py "C:\Path\To\GTA San Andreas\models\gta3.img" --filter .dff --limit 20
+python tools/asset-extractor/read_img.py "C:\Path\To\GTA San Andreas\models\gta3.img" --filter cheetah
+```
 
-- `0` — Install directory exists and all required targets were found with no read errors.
-- `1` — Install directory is missing/invalid, one or more targets are missing, or a read error occurred.
+Options:
+- `--filter TEXT` — Case-insensitive substring match against internal filenames.
+- `--limit N` — Cap returned entries (retains accurate `total_entries` and `matched_entries`).
+- `--indent N` — JSON indentation level (default `2`; `0` for compact output).
 
-### Sample JSON Shape
+## Running Unit Tests
 
-```json
-{
-  "schema_version": "1.0.0",
-  "checked_at_utc": "2026-12-25T10:55:00+00:00",
-  "install_path": "C:\\Path\\To\\GTA San Andreas",
-  "install_exists": true,
-  "read_only": true,
-  "hashing_enabled": true,
-  "is_complete": true,
-  "targets": {
-    "models/gta3.img": { "kind": "file", "exists": true, "size_bytes": 0, "sha256": "..." },
-    "audio/SFX": { "kind": "directory", "exists": true, "file_count": 0, "total_size_bytes": 0, "files": [] },
-    "audio/streams": { "kind": "directory", "exists": true, "file_count": 0, "total_size_bytes": 0, "files": [] },
-    "data/script/main.scm": { "kind": "file", "exists": true, "size_bytes": 0, "sha256": "..." }
-  },
-  "missing": [],
-  "warnings": []
-}
+Uses only synthetic in-memory VER2 archives (zero game files required):
+
+```bash
+python -m unittest discover -s tools/asset-extractor -p "test_*.py" -v
 ```
