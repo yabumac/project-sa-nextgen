@@ -16,34 +16,33 @@ export function SectorMap() {
   const active = MAP_SECTORS.find((s) => s.id === selectedId) ?? MAP_SECTORS[0];
 
   return (
-    <div className="border-2 border-[#1b1109] bg-[#fff9ef] shadow-[6px_6px_0_#1b1109]">
-      {/* Header strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#1b1109] bg-[#1b1109] px-5 py-3.5 text-[#fbf3e4] sm:px-7">
+    <div className="ls-panel overflow-hidden rounded-2xl">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ffd29e]/12 bg-[#160f0c]/90 px-5 py-3.5 sm:px-7">
         <div className="flex items-center gap-2.5">
-          <Compass className="h-4 w-4 text-[#ffbe4d]" aria-hidden="true" />
-          <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em]">
-            Clean-Room Sector Tracker // We Are Here
+          <Compass className="h-4 w-4 text-[#ff9a33]" aria-hidden="true" />
+          <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#fff6ea]">
+            Interactive Sector Map — We Are Here
           </span>
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#e0cfb7]">
-          Click any sector to inspect build status
+        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#b3987d]">
+          Select a district to inspect status
         </span>
       </div>
 
       <div className="grid lg:grid-cols-12">
-        {/* Stylized original California basin schematic SVG (zero copyrighted map images) */}
-        <div className="relative bg-[#d9c4a0] p-4 sm:p-6 lg:col-span-7 lg:border-r-2 lg:border-[#1b1109]">
+        <div className="relative bg-[#140e0b] p-4 sm:p-6 lg:col-span-7 lg:border-r lg:border-[#ffd29e]/12">
           <svg
             viewBox="0 0 640 400"
-            className="w-full h-auto border border-[#1b1109]/30 bg-[#e7d4b3]"
+            className="w-full h-auto rounded-xl border border-[#ffd29e]/15 bg-[#211612]"
             role="img"
             aria-label="Original schematic map showing Project SA: NextGen build sectors, highlighting Ganton Block 01 as the active location"
           >
-            {/* Coastal Pacific water west & south */}
-            <path d="M0 0 H74 V338 H640 V400 H0 Z" fill="#3a7b89" />
-            <path d="M62 0 H74 V338 H640 V346 H62 Z" fill="#5da0ad" opacity="0.55" />
-            {/* Subtle topo grid */}
-            <g stroke="rgba(27,17,9,0.12)" strokeWidth="1">
+            {/* Coastal Pacific water */}
+            <path d="M0 0 H74 V338 H640 V400 H0 Z" fill="#173847" />
+            <path d="M62 0 H74 V338 H640 V346 H62 Z" fill="#2c6f85" opacity="0.45" />
+
+            {/* Subtle radar grid */}
+            <g stroke="rgba(255,210,158,0.08)" strokeWidth="1">
               <line x1="74" y1="100" x2="640" y2="100" />
               <line x1="74" y1="200" x2="640" y2="200" />
               <line x1="74" y1="300" x2="640" y2="300" />
@@ -52,30 +51,33 @@ export function SectorMap() {
               <line x1="480" y1="0" x2="480" y2="338" />
             </g>
 
-            {/* Highway arteries */}
-            <g stroke="#2a1d13" strokeWidth="4" fill="none" opacity="0.35">
+            {/* Highways */}
+            <g stroke="rgba(255,180,90,0.28)" strokeWidth="3.5" fill="none">
               <path d="M78 242 H592" />
               <path d="M270 64 V334" />
               <path d="M410 64 V334" />
               <path d="M208 152 Q360 120 592 224" />
             </g>
 
-            {/* Clickable Sector Blocks */}
             {MAP_SECTORS.map((sector) => {
               const isSelected = sector.id === selectedId;
               const fill = sector.isCurrent
                 ? isSelected
-                  ? '#f58a1f'
-                  : '#f29e41'
+                  ? '#ff8a2b'
+                  : '#c96822'
                 : isSelected
-                  ? '#2c7a47'
+                  ? '#34995a'
                   : sector.status === 'NEXT UP'
-                    ? '#e2b57e'
-                    : '#f1e4cb';
+                    ? '#432820'
+                    : '#2b1d17';
 
-              const textColor =
-                sector.isCurrent || isSelected ? '#1b1109' : '#3a291c';
-              const lightText = isSelected && !sector.isCurrent;
+              const stroke = isSelected
+                ? '#fff6ea'
+                : sector.isCurrent
+                  ? '#ffc45a'
+                  : 'rgba(255,210,158,0.28)';
+
+              const inkDark = sector.isCurrent && isSelected;
 
               return (
                 <g
@@ -97,31 +99,30 @@ export function SectorMap() {
                     y={sector.y}
                     width={sector.w}
                     height={sector.h}
+                    rx="6"
                     fill={fill}
-                    stroke="#1b1109"
-                    strokeWidth={isSelected ? '3' : '1.5'}
+                    stroke={stroke}
+                    strokeWidth={isSelected ? '2.5' : '1.25'}
                   />
-                  {/* Sector code */}
                   <text
                     x={sector.x + 10}
-                    y={sector.y + 20}
-                    fill={lightText ? '#ffdf9e' : '#1b1109'}
-                    opacity={lightText ? 0.95 : 0.72}
+                    y={sector.y + 19}
+                    fill={inkDark ? '#1a0f08' : '#ffc45a'}
+                    opacity={inkDark ? 0.85 : 0.92}
                     fontFamily="'JetBrains Mono', monospace"
                     fontSize="10"
                     fontWeight="600"
                   >
                     {sector.code} · {sector.percent}%
                   </text>
-                  {/* Sector title wrapped cleanly inside each box */}
                   <text
                     x={sector.x + 10}
                     y={sector.y + 39}
-                    fill={lightText ? '#fbf3e4' : textColor}
+                    fill={inkDark ? '#140c07' : '#fff6ea'}
                     fontFamily="'Barlow Condensed', sans-serif"
                     fontSize="14.5"
                     fontWeight="800"
-                    letterSpacing="0.3"
+                    letterSpacing="0.4"
                   >
                     {(SHORT_LABELS[sector.id] ?? [sector.name.toUpperCase()]).map((line, i) => (
                       <tspan key={line} x={sector.x + 10} dy={i === 0 ? 0 : 15}>
@@ -130,17 +131,16 @@ export function SectorMap() {
                     ))}
                   </text>
 
-                  {/* Sharp WE ARE HERE flag on active block */}
                   {sector.isCurrent && (
-                    <g transform={`translate(${sector.x + 10}, ${sector.y + sector.h - 26})`}>
-                      <rect width="88" height="18" fill="#1b1109" />
+                    <g transform={`translate(${sector.x + 10}, ${sector.y + sector.h - 24})`}>
+                      <rect width="84" height="16" rx="3" fill="#140c07" />
                       <text
-                        x="44"
-                        y="12.5"
+                        x="42"
+                        y="11"
                         textAnchor="middle"
-                        fill="#ffbe4d"
+                        fill="#ffc45a"
                         fontFamily="'JetBrains Mono', monospace"
-                        fontSize="9.5"
+                        fontSize="9"
                         fontWeight="700"
                       >
                         WE ARE HERE
@@ -151,12 +151,11 @@ export function SectorMap() {
               );
             })}
 
-            {/* Ocean label */}
             <text
               x="28"
               y="220"
-              fill="#e4f3f6"
-              opacity="0.72"
+              fill="#a8d8e6"
+              opacity="0.7"
               fontFamily="'JetBrains Mono', monospace"
               fontSize="10"
               letterSpacing="3"
@@ -167,8 +166,8 @@ export function SectorMap() {
             <text
               x="345"
               y="374"
-              fill="#e4f3f6"
-              opacity="0.78"
+              fill="#a8d8e6"
+              opacity="0.75"
               fontFamily="'JetBrains Mono', monospace"
               fontSize="10"
               letterSpacing="3"
@@ -177,74 +176,73 @@ export function SectorMap() {
             </text>
           </svg>
 
-          {/* Compact Legend */}
-          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#3a291c]">
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#c9b49c]">
             <span className="inline-flex items-center gap-1.5">
-              <span className="inline-block h-3 w-3 border border-[#1b1109] bg-[#f58a1f]" />
+              <span className="inline-block h-2.5 w-2.5 rounded-xs bg-[#ff8a2b]" />
               We Are Here
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="inline-block h-3 w-3 border border-[#1b1109] bg-[#e2b57e]" />
+              <span className="inline-block h-2.5 w-2.5 rounded-xs bg-[#432820] ring-1 ring-[#ffd29e]/30" />
               Next Up
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="inline-block h-3 w-3 border border-[#1b1109] bg-[#f1e4cb]" />
+              <span className="inline-block h-2.5 w-2.5 rounded-xs bg-[#2b1d17] ring-1 ring-[#ffd29e]/25" />
               Planned
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="inline-block h-3 w-3 border border-[#1b1109] bg-[#2c7a47]" />
+              <span className="inline-block h-2.5 w-2.5 rounded-xs bg-[#34995a]" />
               Selected
             </span>
           </div>
         </div>
 
-        {/* Selected Sector Inspector */}
         <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 border border-[#1b1109] bg-[#f58a1f] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#1b1109]">
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-[#ff8a2b]/18 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#ffc45a] ring-1 ring-[#ff8a2b]/45">
                 <MapPin className="h-3 w-3" aria-hidden="true" />
                 {active.status}
               </span>
-              <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#6b5340]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#b3987d]">
                 {active.code} // {active.phase}
               </span>
             </div>
 
-            <h3 className="mt-5 font-display text-4xl font-extrabold uppercase leading-[0.95] text-[#1b1109]">
+            <h3 className="mt-5 font-display text-4xl uppercase leading-[0.95] text-[#fff6ea]">
               {active.name}
             </h3>
 
-            <p className="mt-3 text-sm leading-relaxed text-[#4f3b2b]">{active.summary}</p>
+            <p className="mt-3 text-sm leading-relaxed text-[#d9c3ac]">{active.summary}</p>
 
-            {/* Sector progress bar */}
             <div className="mt-6">
               <div className="flex items-baseline justify-between font-mono text-[11px] font-semibold uppercase tracking-[0.12em]">
-                <span className="text-[#4f3b2b]">Sector Completion</span>
-                <span className="text-[#c94a14]">{active.percent}%</span>
+                <span className="text-[#c9b49c]">Sector Completion</span>
+                <span className="text-[#ffc45a]">{active.percent}%</span>
               </div>
-              <div className="mt-2 h-4 w-full border-2 border-[#1b1109] bg-[#e6d5b8]">
+              <div className="mt-2 h-3 w-full overflow-hidden rounded-sm bg-[#120c09]">
                 <div
                   className={
-                    active.isCurrent ? 'progress-stripe-fill h-full' : 'progress-green-fill h-full'
+                    active.isCurrent
+                      ? 'progress-stripe-fill h-full rounded-sm'
+                      : 'progress-green-fill h-full rounded-sm'
                   }
                   style={{ width: `${active.percent}%` }}
                 />
               </div>
             </div>
 
-            <dl className="mt-6 space-y-3 border-t border-[#1b1109]/15 pt-5 text-xs">
+            <dl className="mt-6 space-y-3 border-t border-[#ffd29e]/12 pt-5 text-xs">
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7a5f49]">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#a38a74]">
                   Current Focus
                 </dt>
-                <dd className="mt-1 font-medium text-[#1b1109]">{active.focus}</dd>
+                <dd className="mt-1 font-medium text-[#fff6ea]">{active.focus}</dd>
               </div>
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7a5f49]">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#a38a74]">
                   Contributors Needed
                 </dt>
-                <dd className="mt-1 font-semibold text-[#c94a14]">{active.leadNeed}</dd>
+                <dd className="mt-1 font-semibold text-[#ff9a33]">{active.leadNeed}</dd>
               </div>
             </dl>
           </div>
@@ -253,7 +251,7 @@ export function SectorMap() {
             href={active.issueUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-7 inline-flex h-11 items-center justify-between bg-[#1b1109] px-5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#fbf3e4] transition-colors hover:bg-[#d94e14]"
+            className="ls-btn-primary mt-7 inline-flex h-11 items-center justify-between rounded-lg px-5 text-xs font-bold uppercase tracking-[0.1em]"
           >
             <span>Help Build This Sector</span>
             <ArrowUpRight className="h-4 w-4" />

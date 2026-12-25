@@ -1,65 +1,122 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Barlow Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anton", "Barlow Condensed", "Arial Black", ui-sans-serif, sans-serif;
+  --font-condensed: "Barlow Condensed", ui-sans-serif, sans-serif;
+  --font-script: "Pirata One", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Vibrant California Daylight + Golden-Hour Palette */
-  --color-cream: #f5ebd7;
-  --color-sand: #ecdec2;
-  --color-espresso: #1a110a;
-  --color-walnut: #23170e;
-  --color-sunset-deep: #d94e14;
-  --color-sunset-orange: #f58a1f;
-  --color-sunset-gold: #ffbe4d;
-  --color-palm-green: #2c7a47;
-  --color-palm-bright: #3c9d5e;
-  --color-ink-dark: #1b1109;
-  --color-ink-brown: #56402f;
-  --color-ink-cream: #fbf3e4;
+  /* Unified Next-Gen Los Santos Sunset-Glass Palette (pulled from the user's logo) */
+  --color-ls-base: #120d0a;
+  --color-ls-dusk: #1b1210;
+  --color-ls-surface: #211612;
+  --color-ls-orange: #ff8a2b;
+  --color-ls-gold: #ffc45a;
+  --color-ls-burnt: #e0531c;
+  --color-ls-rose: #c95674;
+  --color-ls-emerald: #42c272;
+  --color-ls-cream: #fff6ea;
+  --color-ls-champagne: #d9c3ac;
+  --color-ls-bronze: #a38a74;
 }
 
 :root {
-  color-scheme: light dark;
-  background-color: #1a110a;
-  color: #fbf3e4;
+  color-scheme: dark;
+  background-color: #120d0a;
+  color: #fff6ea;
 }
 
 html {
-  background-color: #1a110a;
+  background-color: #120d0a;
   min-height: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: 5rem;
 }
 
 body {
   margin: 0;
   font-family: var(--font-sans);
-  background-color: #1a110a;
-  color: #fbf3e4;
+  /* Single continuous warm twilight-to-sunset-rose atmospheric canvas across the entire site */
+  background:
+    radial-gradient(ellipse 85% 50% at 88% 12%, rgba(255, 138, 43, 0.14), transparent 62%),
+    radial-gradient(ellipse 70% 45% at 8% 36%, rgba(201, 86, 116, 0.11), transparent 62%),
+    radial-gradient(ellipse 80% 48% at 86% 64%, rgba(255, 180, 74, 0.11), transparent 62%),
+    radial-gradient(ellipse 75% 42% at 15% 88%, rgba(224, 83, 28, 0.1), transparent 62%),
+    linear-gradient(180deg, #140e0b 0%, #19110e 35%, #160f0d 68%, #110c09 100%);
+  background-attachment: fixed;
+  color: var(--color-ls-cream);
   overflow-x: hidden;
 }
 
-.film-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  pointer-events: none;
+/* Unified sleek 2026 smoked-glass panel */
+.ls-panel {
+  background: linear-gradient(155deg, rgba(42, 28, 21, 0.72) 0%, rgba(23, 15, 13, 0.84) 100%);
+  border: 1px solid rgba(255, 210, 158, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 20px 52px -28px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 224, 180, 0.08);
+  transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+.ls-panel:hover {
+  border-color: rgba(255, 154, 64, 0.38);
+}
+
+.ls-panel-active {
+  background: linear-gradient(150deg, rgba(58, 32, 20, 0.86) 0%, rgba(32, 18, 21, 0.9) 100%);
+  border: 1px solid rgba(255, 158, 66, 0.5);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 24px 60px -24px rgba(255, 122, 34, 0.25),
+    inset 0 1px 0 rgba(255, 220, 150, 0.18);
+}
+
+/* Iconic crisp outlined GTA-poster display headline */
+.gta-stroke-word {
+  -webkit-text-stroke: 2.5px #120b07;
+  paint-order: stroke fill;
+  text-shadow:
+    0 5px 0 rgba(18, 11, 7, 0.9),
+    0 18px 42px rgba(10, 5, 2, 0.75);
+}
+
+@media (max-width: 640px) {
+  .gta-stroke-word {
+    -webkit-text-stroke: 1.75px #120b07;
+    text-shadow:
+      0 3px 0 rgba(18, 11, 7, 0.9),
+      0 12px 26px rgba(10, 5, 2, 0.75);
+  }
 }
 
 .text-sunset-gradient {
-  background: linear-gradient(180deg, #ffe08a 0%, #ff9d2e 48%, #e04d10 100%);
+  background: linear-gradient(180deg, #ffe08a 0%, #ff9a33 50%, #e65124 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.sunset-rule {
-  background: linear-gradient(90deg, #d94e14 0%, #f58a1f 50%, #ffbe4d 100%);
+/* Subtle warm rose-to-gold gradient for key borders & dividers */
+.ls-horizon-bar {
+  background: linear-gradient(90deg, #c95674 0%, #e85d22 36%, #ff9a33 72%, #ffd475 100%);
 }
 
-/* Vibrant striped animated progress fill (subtle diagonal motion) */
+/* Primary action button */
+.ls-btn-primary {
+  background: linear-gradient(100deg, #e0531c 0%, #ff8a2b 55%, #ffbe55 100%);
+  color: #150d09;
+  box-shadow: 0 10px 28px -10px rgba(255, 138, 43, 0.55);
+  transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+}
+
+.ls-btn-primary:hover {
+  filter: brightness(1.09);
+  box-shadow: 0 14px 34px -8px rgba(255, 138, 43, 0.68);
+}
+
+/* Animated progress stripes */
 @keyframes progress-stripes {
   from {
     background-position: 0 0;
@@ -73,43 +130,29 @@ body {
   background-image:
     repeating-linear-gradient(
       -55deg,
-      rgba(255, 255, 255, 0.16) 0,
-      rgba(255, 255, 255, 0.16) 6px,
+      rgba(255, 255, 255, 0.18) 0,
+      rgba(255, 255, 255, 0.18) 6px,
       transparent 6px,
       transparent 14px
     ),
-    linear-gradient(90deg, #d94e14 0%, #f58a1f 58%, #ffb63d 100%);
+    linear-gradient(90deg, #c95674 0%, #e85d22 38%, #ff9a33 75%, #ffd475 100%);
   background-size: 28px 28px, 100% 100%;
   animation: progress-stripes 1.6s linear infinite;
 }
 
 .progress-green-fill {
-  background: linear-gradient(90deg, #216338 0%, #2c7a47 55%, #46a868 100%);
+  background: linear-gradient(90deg, #1f7a44 0%, #34b266 60%, #6ce096 100%);
 }
 
-/* Range slider styling for accessible Before/After divider */
-.compare-range {
-  -webkit-appearance: none;
-  appearance: none;
-  background: transparent;
-  cursor: ew-resize;
+/* Subtle film grain */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  opacity: 0.032;
+  mix-blend-mode: overlay;
+  pointer-events: none;
 }
 
-.compare-range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 44px;
-  height: 100%;
-  background: transparent;
-}
-
-.compare-range::-moz-range-thumb {
-  width: 44px;
-  height: 100%;
-  border: none;
-  background: transparent;
-}
-
+/* Reveal transition */
 .reveal-init {
   opacity: 0;
   transform: translateY(16px);
@@ -143,14 +186,19 @@ body {
 }
 
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #1a110a;
+  background: #120d0a;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #f58a1f;
+  background: #4e3325;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff8a2b;
 }

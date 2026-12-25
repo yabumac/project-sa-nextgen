@@ -11,11 +11,11 @@ interface RoleModalProps {
 function difficultyStyle(difficulty: 'Good First Issue' | 'Intermediate' | 'Core System') {
   switch (difficulty) {
     case 'Good First Issue':
-      return 'border-[#f59226] bg-[#f59226]/14 text-[#ffbe5c]';
+      return 'bg-[#ff8a2b]/18 text-[#ffc45a] ring-1 ring-[#ff8a2b]/50';
     case 'Intermediate':
-      return 'border-[#ffd8a8]/[0.24] bg-[#ffd8a8]/[0.05] text-[#f0dec1]';
+      return 'bg-[#ffd29e]/10 text-[#f0dcc2] ring-1 ring-[#ffd29e]/25';
     case 'Core System':
-      return 'border-[#ffd8a8]/[0.14] bg-transparent text-[#b5a188]';
+      return 'bg-transparent text-[#b3987d] ring-1 ring-[#ffd29e]/16';
   }
 }
 
@@ -48,20 +48,20 @@ export function RoleModal({ role, onClose }: RoleModalProps) {
         type="button"
         aria-label="Close role details"
         onClick={onClose}
-        className="absolute inset-0 bg-[#0a0604]/86 backdrop-blur-sm"
+        className="absolute inset-0 bg-[#0b0705]/86 backdrop-blur-md"
       />
 
-      <div className="relative z-10 w-full max-w-2xl border border-[#ffd8a8]/[0.2] bg-[#160f0a] shadow-[0_32px_90px_rgba(0,0,0,0.9)]">
-        <div className="sunset-rule h-[3px] w-full" aria-hidden="true" />
+      <div className="ls-panel relative z-10 w-full max-w-2xl overflow-hidden rounded-2xl">
+        <div className="ls-horizon-bar h-[3px] w-full" aria-hidden="true" />
 
-        <div className="flex items-start justify-between gap-4 border-b border-[#ffd8a8]/[0.12] px-6 py-5 sm:px-8">
+        <div className="flex items-start justify-between gap-4 border-b border-[#ffd29e]/12 px-6 py-5 sm:px-8">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#ffbe5c]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#ffc45a]">
               {role.category} // {role.openIssuesCount} Open Issues
             </p>
             <h3
               id="role-modal-title"
-              className="mt-1.5 font-display text-3xl font-extrabold uppercase leading-none tracking-[0.01em] text-[#fbf2e1]"
+              className="mt-1 font-condensed text-3xl font-extrabold uppercase leading-none text-[#fff6ea]"
             >
               {role.title}
             </h3>
@@ -71,25 +71,25 @@ export function RoleModal({ role, onClose }: RoleModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-[#ffd8a8]/[0.22] text-[#c9b89f] hover:border-[#f59226] hover:text-[#fbf2e1]"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#ffd29e]/22 text-[#d9c3ac] hover:border-[#ff8a2b] hover:text-[#fff6ea]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="max-h-[68vh] overflow-y-auto px-6 py-6 sm:px-8 space-y-6">
-          <p className="text-sm leading-relaxed text-[#e6d6be] sm:text-base">{role.fullDesc}</p>
+          <p className="text-sm leading-relaxed text-[#ecdcc6] sm:text-base">{role.fullDesc}</p>
 
-          <div className="grid gap-6 border-t border-[#ffd8a8]/[0.1] pt-5 sm:grid-cols-2">
+          <div className="grid gap-6 border-t border-[#ffd29e]/12 pt-5 sm:grid-cols-2">
             <div>
-              <h4 className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#94816a]">
+              <h4 className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#a38a74]">
                 Focus Tags
               </h4>
               <div className="mt-3 flex flex-wrap gap-2">
                 {role.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="border border-[#f59226]/55 bg-[#f59226]/12 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[#ffbe5c]"
+                    className="rounded-md bg-[#ff8a2b]/16 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-[#ffc45a] ring-1 ring-[#ff8a2b]/40"
                   >
                     {skill}
                   </span>
@@ -97,14 +97,14 @@ export function RoleModal({ role, onClose }: RoleModalProps) {
               </div>
             </div>
             <div>
-              <h4 className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#94816a]">
+              <h4 className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#a38a74]">
                 Toolchain
               </h4>
               <div className="mt-3 flex flex-wrap gap-2">
                 {role.stack.map((tool) => (
                   <span
                     key={tool}
-                    className="border border-[#ffd8a8]/[0.16] px-2.5 py-1 font-mono text-[11px] text-[#e6d6be]"
+                    className="rounded-md border border-[#ffd29e]/18 px-2.5 py-1 font-mono text-[11px] text-[#f0dcc2]"
                   >
                     {tool}
                   </span>
@@ -113,27 +113,27 @@ export function RoleModal({ role, onClose }: RoleModalProps) {
             </div>
           </div>
 
-          <div className="border-t border-[#ffd8a8]/[0.1] pt-5">
-            <h4 className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#94816a]">
+          <div className="border-t border-[#ffd29e]/12 pt-5">
+            <h4 className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#a38a74]">
               Sample Starter Tasks
             </h4>
-            <ul className="mt-3 divide-y divide-[#ffd8a8]/[0.1] border border-[#ffd8a8]/[0.12]">
+            <ul className="mt-3 space-y-2.5">
               {role.starterIssues.map((issue) => (
                 <li key={issue.id}>
                   <a
                     href={issue.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex flex-col gap-2 bg-[#110c08] p-4 transition-colors hover:bg-[#1e140c] sm:flex-row sm:items-center sm:justify-between"
+                    className="group flex flex-col gap-2 rounded-xl border border-[#ffd29e]/12 bg-[#140e0b]/85 p-4 transition-colors hover:border-[#ff8a2b]/45 hover:bg-[#231712] sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="flex items-start gap-3">
-                      <span className="font-mono text-xs text-[#94816a]">{issue.id}</span>
-                      <span className="text-sm text-[#f0dec1] group-hover:text-[#fbf2e1]">
+                      <span className="font-mono text-xs text-[#a38a74]">{issue.id}</span>
+                      <span className="text-sm text-[#f4e5d1] group-hover:text-[#fff6ea]">
                         {issue.title}
                       </span>
                     </div>
                     <span
-                      className={`shrink-0 self-start border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] sm:self-center ${difficultyStyle(issue.difficulty)}`}
+                      className={`shrink-0 self-start rounded-md px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] sm:self-center ${difficultyStyle(issue.difficulty)}`}
                     >
                       {issue.difficulty}
                     </span>
@@ -144,12 +144,12 @@ export function RoleModal({ role, onClose }: RoleModalProps) {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-[#ffd8a8]/[0.12] bg-[#110c08] px-6 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div className="flex flex-col gap-3 border-t border-[#ffd29e]/12 bg-[#140e0b]/90 px-6 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <a
             href={LINKS.discord}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 items-center justify-center gap-2 border border-[#ffd8a8]/[0.22] px-4 font-mono text-[11px] uppercase tracking-[0.12em] text-[#e6d6be] hover:border-[#f59226] hover:text-[#fbf2e1]"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#ffd29e]/22 px-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#f0dcc2] hover:border-[#ff8a2b] hover:text-[#fff6ea]"
           >
             <DiscordIcon className="h-3.5 w-3.5" />
             <span>Ask on Discord</span>
@@ -158,7 +158,7 @@ export function RoleModal({ role, onClose }: RoleModalProps) {
             href={role.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 items-center justify-center gap-2 bg-gradient-to-r from-[#e0611b] to-[#f59226] px-5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#110c08] hover:from-[#f59226] hover:to-[#ffbe5c]"
+            className="ls-btn-primary inline-flex h-10 items-center justify-center gap-2 rounded-lg px-5 text-xs font-bold uppercase tracking-[0.08em]"
           >
             <GitHubIcon className="h-3.5 w-3.5" />
             <span>Claim on GitHub</span>

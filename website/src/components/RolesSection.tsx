@@ -46,37 +46,34 @@ export function RolesSection() {
   };
 
   return (
-    <section
-      id="roles"
-      className="relative border-t border-[#ffd8a8]/[0.12] bg-[#18100a] py-24 sm:py-32"
-    >
+    <section id="roles" className="relative border-t border-[#ffd29e]/10 py-20 sm:py-28">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <Reveal>
-          <div className="flex flex-col gap-6 border-b border-[#ffd8a8]/[0.12] pb-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#f59226]">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#ff9a33]">
                 07 // Open Contributor Roles
               </p>
-              <h2 className="mt-3 font-display text-5xl font-extrabold uppercase leading-[0.9] tracking-[-0.015em] text-[#fbf2e1] sm:text-6xl lg:text-7xl">
+              <h2 className="mt-2 font-display text-5xl uppercase leading-[0.9] tracking-[0.01em] text-[#fff6ea] sm:text-6xl lg:text-7xl">
                 Pick a Track. Ship Code.
               </h2>
             </div>
 
-            <div className="flex items-end gap-8 font-mono">
+            <div className="flex items-end gap-8">
               <div>
-                <span className="block text-[10px] uppercase tracking-[0.18em] text-[#94816a]">
+                <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#a38a74]">
                   Tracks
                 </span>
-                <span className="mt-1 block font-display text-4xl font-extrabold leading-none text-[#fbf2e1]">
+                <span className="mt-1 block font-display text-4xl leading-none text-[#fff6ea]">
                   {filteredRoles.length}
-                  <span className="text-xl text-[#7c6954]">/{OPEN_ROLES.length}</span>
+                  <span className="text-xl text-[#8a725e]">/{OPEN_ROLES.length}</span>
                 </span>
               </div>
-              <div className="border-l border-[#ffd8a8]/[0.14] pl-8">
-                <span className="block text-[10px] uppercase tracking-[0.18em] text-[#94816a]">
+              <div className="border-l border-[#ffd29e]/15 pl-8">
+                <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#a38a74]">
                   Open Issues
                 </span>
-                <span className="mt-1 block font-display text-4xl font-extrabold leading-none text-[#f59226]">
+                <span className="text-sunset-gradient mt-1 block font-display text-4xl leading-none">
                   {totalOpenIssues}
                 </span>
               </div>
@@ -85,7 +82,7 @@ export function RolesSection() {
         </Reveal>
 
         <Reveal delayMs={40}>
-          <div className="flex flex-col gap-4 border-b border-[#ffd8a8]/[0.12] sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 flex flex-col gap-4 border-b border-[#ffd29e]/14 sm:flex-row sm:items-center sm:justify-between">
             <div
               className="flex flex-wrap gap-x-6 gap-y-0"
               role="group"
@@ -104,19 +101,19 @@ export function RolesSection() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => handleCategoryClick(category)}
-                    className={`relative py-4 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors focus:outline-none focus-visible:text-[#ffbe5c] ${
+                    className={`relative py-4 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors ${
                       isSelected
-                        ? 'text-[#fbf2e1] font-semibold'
-                        : 'text-[#b5a188] hover:text-[#fbf2e1]'
+                        ? 'text-[#fff6ea] font-semibold'
+                        : 'text-[#b3987d] hover:text-[#fff6ea]'
                     }`}
                   >
                     <span>
-                      {category} <span className="text-[#7c6954]">[{count}]</span>
+                      {category} <span className="text-[#8a725e]">[{count}]</span>
                     </span>
                     {isSelected && (
                       <span
                         aria-hidden="true"
-                        className="sunset-rule absolute inset-x-0 bottom-[-1px] h-[2px]"
+                        className="ls-horizon-bar absolute inset-x-0 bottom-[-1px] h-[2.5px]"
                       />
                     )}
                   </button>
@@ -127,14 +124,14 @@ export function RolesSection() {
             {(activeCategory !== 'All' || activeSkill) && (
               <div className="flex items-center gap-4 pb-3 sm:pb-0">
                 {activeSkill && (
-                  <span className="border border-[#f59226]/65 bg-[#f59226]/14 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#ffbe5c]">
+                  <span className="rounded-md bg-[#ff8a2b]/18 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[#ffc45a] ring-1 ring-[#ff8a2b]/45">
                     Skill: {activeSkill}
                   </span>
                 )}
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#c9b89f] hover:text-[#fbf2e1]"
+                  className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#d9c3ac] hover:text-[#fff6ea]"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Reset</span>
@@ -145,38 +142,36 @@ export function RolesSection() {
         </Reveal>
 
         <div
-          className={`mt-10 grid gap-px border border-[#ffd8a8]/[0.14] bg-[#ffd8a8]/[0.12] ${
-            filteredRoles.length === 1
+          className={`mt-8 grid gap-5 ${
+            filteredRoles.length === 1 || filteredRoles.length === 2
               ? 'md:grid-cols-2'
-              : filteredRoles.length === 2
-                ? 'md:grid-cols-2'
-                : 'md:grid-cols-2 lg:grid-cols-3'
+              : 'md:grid-cols-2 lg:grid-cols-3'
           }`}
         >
           {filteredRoles.map((role) => (
             <article
               key={role.id}
-              className="group relative flex h-full flex-col bg-[#120d09] p-7 transition-colors hover:bg-[#1e140c] sm:p-8"
+              className="ls-panel group relative flex h-full flex-col overflow-hidden rounded-2xl p-7"
             >
               <span
                 aria-hidden="true"
-                className="sunset-rule pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                className="ls-horizon-bar pointer-events-none absolute inset-x-0 top-0 h-[2.5px] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
               />
 
-              <div className="flex items-baseline justify-between border-b border-[#ffd8a8]/[0.1] pb-4">
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#94816a]">
+              <div className="flex items-baseline justify-between border-b border-[#ffd29e]/12 pb-4">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#a38a74]">
                   {role.index} / {role.category}
                 </span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#ffbe5c]">
-                  {role.openIssuesCount} ISSUES
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#ffc45a]">
+                  {role.openIssuesCount} Issues
                 </span>
               </div>
 
-              <h3 className="mt-6 font-display text-3xl font-extrabold uppercase leading-[0.98] tracking-[0.01em] text-[#fbf2e1]">
+              <h3 className="mt-5 font-condensed text-3xl font-extrabold uppercase leading-none text-[#fff6ea]">
                 {role.title}
               </h3>
 
-              <p className="mt-3.5 flex-1 text-sm leading-relaxed text-[#c9b89f]">
+              <p className="mt-3.5 flex-1 text-sm leading-relaxed text-[#d9c3ac]">
                 {role.shortDesc}
               </p>
 
@@ -189,10 +184,10 @@ export function RolesSection() {
                       type="button"
                       aria-pressed={isActive}
                       onClick={() => handleSkillClick(skill)}
-                      className={`border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors focus:outline-none focus-visible:border-[#f59226] ${
+                      className={`rounded-md border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] transition-colors ${
                         isActive
-                          ? 'border-[#f59226] bg-[#f59226] text-[#110c08] font-semibold'
-                          : 'border-[#ffd8a8]/[0.18] text-[#e6d6be] hover:border-[#f59226] hover:text-[#fbf2e1]'
+                          ? 'border-[#ff8a2b] bg-[#ff8a2b] text-[#150d09] font-bold'
+                          : 'border-[#ffd29e]/18 bg-[#150e0b]/70 text-[#f0dcc2] hover:border-[#ff8a2b]/60'
                       }`}
                     >
                       {skill}
@@ -201,11 +196,11 @@ export function RolesSection() {
                 })}
               </div>
 
-              <div className="mt-7 flex items-center justify-between gap-3 border-t border-[#ffd8a8]/[0.1] pt-5">
+              <div className="mt-7 flex items-center justify-between gap-3 border-t border-[#ffd29e]/12 pt-5">
                 <button
                   type="button"
                   onClick={() => setSelectedRole(role)}
-                  className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#c9b89f] underline-offset-4 hover:text-[#ffbe5c] hover:underline"
+                  className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#d9c3ac] underline-offset-4 hover:text-[#ffc45a] hover:underline"
                 >
                   Inspect Tasks
                 </button>
@@ -213,7 +208,7 @@ export function RolesSection() {
                   href={role.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-9 items-center gap-1.5 border border-[#f59226] bg-[#f59226]/14 px-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#ffbe5c] transition-colors hover:bg-[#f59226] hover:text-[#110c08]"
+                  className="ls-btn-primary inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 font-mono text-[10px] font-bold uppercase tracking-[0.1em]"
                 >
                   <GitHubIcon className="h-3.5 w-3.5" />
                   <span>Claim on GitHub</span>
@@ -224,15 +219,15 @@ export function RolesSection() {
           ))}
 
           {(filteredRoles.length === 1 || (activeCategory === 'All' && !activeSkill)) && (
-            <div className="flex flex-col justify-between bg-gradient-to-br from-[#28180c] via-[#1c120a] to-[#120d09] p-7 sm:p-8">
+            <div className="ls-panel-active flex flex-col justify-between rounded-2xl p-7">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#ffbe5c]">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#ffc45a]">
                   06 / Open Entry
                 </p>
-                <h3 className="mt-6 font-display text-4xl font-extrabold uppercase leading-[0.95] text-[#fbf2e1]">
-                  Don&apos;t see your specialty?
+                <h3 className="mt-5 font-display text-4xl uppercase leading-[0.94] text-[#fff6ea]">
+                  Don&apos;t See Your Specialty?
                 </h3>
-                <p className="mt-4 text-sm leading-relaxed text-[#d9c7ad]">
+                <p className="mt-4 text-sm leading-relaxed text-[#ecdcc6]">
                   Shaders, rigging tools, UI accessibility, documentation, build engineering—if it
                   improves the vertical slice, bring it to Discord.
                 </p>
@@ -241,7 +236,7 @@ export function RolesSection() {
                 href={LINKS.discord}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex h-11 items-center justify-between bg-gradient-to-r from-[#e0611b] to-[#f59226] px-5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#110c08] transition-all hover:from-[#f59226] hover:to-[#ffbe5c]"
+                className="ls-btn-primary mt-8 inline-flex h-11 items-center justify-between rounded-lg px-5 text-xs font-bold uppercase tracking-[0.1em]"
               >
                 <span className="inline-flex items-center gap-2">
                   <DiscordIcon className="h-4 w-4" />
@@ -253,14 +248,14 @@ export function RolesSection() {
           )}
 
           {filteredRoles.length === 0 && (
-            <div className="col-span-full bg-[#120d09] px-6 py-16 text-center">
-              <p className="font-display text-2xl font-bold uppercase text-[#fbf2e1]">
+            <div className="ls-panel col-span-full rounded-2xl px-6 py-16 text-center">
+              <p className="font-condensed text-2xl font-bold uppercase text-[#fff6ea]">
                 No roles match that filter.
               </p>
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-5 border border-[#f59226] px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#ffbe5c] hover:bg-[#f59226] hover:text-[#110c08]"
+                className="ls-btn-primary mt-5 rounded-lg px-5 py-2.5 text-xs font-bold uppercase tracking-[0.1em]"
               >
                 Reset filters
               </button>
@@ -268,21 +263,21 @@ export function RolesSection() {
           )}
         </div>
 
-        <Reveal delayMs={60} className="mt-14">
-          <div className="grid border border-[#ffd8a8]/[0.12] bg-[#120d09] md:grid-cols-3 md:divide-x md:divide-[#ffd8a8]/[0.1]">
+        <Reveal delayMs={60} className="mt-10">
+          <div className="ls-panel grid overflow-hidden rounded-2xl md:grid-cols-3 md:divide-x md:divide-[#ffd29e]/12">
             {ONBOARDING_STEPS.map((item) => (
               <div
                 key={item.step}
-                className="flex gap-5 p-6 sm:p-7 border-b border-[#ffd8a8]/[0.1] last:border-b-0 md:border-b-0"
+                className="flex gap-5 p-6 sm:p-7 border-b border-[#ffd29e]/10 last:border-b-0 md:border-b-0"
               >
-                <span className="font-display text-4xl font-extrabold leading-none text-sunset-gradient">
+                <span className="text-sunset-gradient font-display text-4xl leading-none">
                   {item.step}
                 </span>
                 <div>
-                  <h4 className="font-display text-xl font-bold uppercase tracking-[0.02em] text-[#fbf2e1]">
+                  <h4 className="font-condensed text-xl font-extrabold uppercase tracking-[0.02em] text-[#fff6ea]">
                     {item.title}
                   </h4>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#c9b89f]">{item.description}</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#d9c3ac]">{item.description}</p>
                 </div>
               </div>
             ))}
