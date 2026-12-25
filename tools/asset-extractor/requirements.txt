@@ -1,0 +1,2 @@
+# No third-party runtime dependencies required.
+# verify_install.py uses only the Python 3.9+ standard library.

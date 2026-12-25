@@ -1,0 +1,41 @@
+# Block copyrighted GTA SA archives & binaries
+*.img
+*.txd
+*.dff
+*.col
+*.ifp
+*.scm
+*.exe
+*.asi
+*.wav
+*.ogg
+game_files/
+
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+.vite/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Logs & OS/editor clutter
+npm-debug.log*
+*.log
+*.local
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
