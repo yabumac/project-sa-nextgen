@@ -45,7 +45,7 @@ export function ConceptGallery() {
           <div className="flex flex-col gap-5 border-b border-[#ffd8a8]/[0.12] pb-8 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#f59226]">
-                02 // Concept Screenshots
+                04 // Concept Screenshots
               </p>
               <h2 className="mt-3 font-display text-5xl font-extrabold uppercase leading-[0.9] tracking-[-0.015em] text-[#fbf2e1] sm:text-6xl lg:text-7xl">
                 Visual Target Frames.

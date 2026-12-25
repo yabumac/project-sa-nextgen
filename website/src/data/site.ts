@@ -19,6 +19,42 @@ export interface VisionPillar {
   tags: string[];
 }
 
+export interface ProgressTrack {
+  id: string;
+  label: string;
+  detail: string;
+  percent: number;
+  status: 'LEADING' | 'ACTIVE' | 'EARLY' | 'QUEUED';
+  accent: 'green' | 'sunset';
+}
+
+export interface MapSector {
+  id: string;
+  code: string;
+  name: string;
+  phase: string;
+  status: 'WE ARE HERE' | 'FOUNDATION' | 'NEXT UP' | 'PLANNED';
+  percent: number;
+  focus: string;
+  summary: string;
+  leadNeed: string;
+  issueUrl: string;
+  /** Schematic SVG rect coordinates inside 640x400 viewBox */
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  isCurrent?: boolean;
+}
+
+export interface FoundingSeat {
+  rank: string;
+  role: string;
+  track: string;
+  target: string;
+  claimUrl: string;
+}
+
 export interface ConceptShot {
   id: string;
   index: string;
@@ -45,6 +81,7 @@ export interface RoadmapPhase {
   subtitle: string;
   status: 'FOUNDATION' | 'ACTIVE FOCUS' | 'PLANNED' | 'FUTURE';
   isActive?: boolean;
+  percent: number;
   summary: string;
   deliverables: string[];
 }
@@ -70,14 +107,11 @@ export interface ContributorRole {
   starterIssues: StarterIssue[];
 }
 
-/**
- * Community links for Project SA: NextGen.
- * GitHub: https://github.com/yabumac/project-sa-nextgen
- * Discord: https://discord.gg/bsQFNCyw
- */
 export const LINKS = {
   discord: 'https://discord.gg/bsQFNCyw',
   githubRepo: 'https://github.com/yabumac/project-sa-nextgen',
+  githubApiContributors:
+    'https://api.github.com/repos/yabumac/project-sa-nextgen/contributors?per_page=10',
   contributing: 'https://github.com/yabumac/project-sa-nextgen#contributing',
   architectureDocs: 'https://github.com/yabumac/project-sa-nextgen/tree/main/docs',
   goodFirstIssues:
@@ -87,9 +121,214 @@ export const LINKS = {
 export const HERO_META = [
   { label: 'RUNTIME', value: '64-Bit Native' },
   { label: 'ASSETS', value: 'BYO Legal Install' },
-  { label: 'RENDERER', value: 'PBR / Dynamic Light' },
-  { label: 'SLICE', value: 'Ganton Block 01' },
+  { label: 'VERTICAL SLICE', value: '18% Complete' },
+  { label: 'CURRENT ZONE', value: 'Ganton Block 01' },
 ] as const;
+
+export const OVERALL_SLICE_PERCENT = 18;
+
+export const PROGRESS_TRACKS: ProgressTrack[] = [
+  {
+    id: 'asset-loader',
+    label: 'Legal Asset Loader & Boundary',
+    detail: 'verify_install.py live; IMG v2 reader next',
+    percent: 65,
+    status: 'LEADING',
+    accent: 'green',
+  },
+  {
+    id: 'ganton-block',
+    label: 'Ganton Block 01 Architecture',
+    detail: 'Target lookdev & curb proportions mapped',
+    percent: 20,
+    status: 'ACTIVE',
+    accent: 'sunset',
+  },
+  {
+    id: 'vehicles-physics',
+    label: 'Vehicle Models & Driving Physics',
+    detail: 'Goal: 3–5 remade 90s cars with suspension rig',
+    percent: 12,
+    status: 'EARLY',
+    accent: 'sunset',
+  },
+  {
+    id: 'garage-schema',
+    label: 'Garage & Tuning Schema',
+    detail: 'Open Issue #2 — bumpers, spoilers, exhausts',
+    percent: 10,
+    status: 'EARLY',
+    accent: 'sunset',
+  },
+  {
+    id: 'spatial-audio',
+    label: 'Engine & Weapon Foley',
+    detail: 'RPM exhaust stems & cul-de-sac reverb queued',
+    percent: 8,
+    status: 'EARLY',
+    accent: 'sunset',
+  },
+  {
+    id: 'mission-runtime',
+    label: 'Open-World Mission Scripting',
+    detail: 'Locked until Phase 02 vertical slice ships',
+    percent: 0,
+    status: 'QUEUED',
+    accent: 'sunset',
+  },
+];
+
+export const MAP_SECTORS: MapSector[] = [
+  {
+    id: 'ganton',
+    code: 'SEC-04',
+    name: 'Ganton / Grove Block 01',
+    phase: 'Phase 02 — Vertical Slice',
+    status: 'WE ARE HERE',
+    percent: 20,
+    focus: '1 playable cul-de-sac block, 3–5 remade cars, suspension & dusk PBR',
+    summary:
+      'Active development ground zero. Every shader, curb height, suspension spring, and spatial reverb test happens right here before the rest of the basin opens.',
+    leadNeed: '3D Environment, Vehicle & Physics Devs',
+    issueUrl: `${LINKS.githubRepo}/issues`,
+    x: 344,
+    y: 230,
+    w: 132,
+    h: 82,
+    isCurrent: true,
+  },
+  {
+    id: 'downtown',
+    code: 'SEC-02',
+    name: 'Central Downtown Grid',
+    phase: 'Phase 03 — Expansion',
+    status: 'NEXT UP',
+    percent: 4,
+    focus: 'High-rise LOD streaming & wet freeway interchange lighting',
+    summary:
+      'Multi-lane concrete overpasses, tower skyline silhouettes, and async chunk streaming queued immediately after Ganton Block 01 hits 60+ FPS.',
+    leadNeed: 'Rendering & Streaming Engineers',
+    issueUrl: `${LINKS.githubRepo}/issues?q=is%3Aopen+label%3Aengineering`,
+    x: 208,
+    y: 158,
+    w: 128,
+    h: 98,
+  },
+  {
+    id: 'coastal-pier',
+    code: 'SEC-01',
+    name: 'West Coastal Pier',
+    phase: 'Phase 03 — Expansion',
+    status: 'PLANNED',
+    percent: 0,
+    focus: 'Ocean shoreline shaders, golden-hour glare & boardwalk props',
+    summary:
+      'Daytime sunlit beach strip, timber pier railings, coastal haze, and open ocean reflections driving the bright California atmosphere.',
+    leadNeed: 'Technical Artists & Shader Devs',
+    issueUrl: `${LINKS.githubRepo}/issues`,
+    x: 78,
+    y: 184,
+    w: 120,
+    h: 118,
+  },
+  {
+    id: 'east-docks',
+    code: 'SEC-05',
+    name: 'East Industrial Docks',
+    phase: 'Phase 03–04 — Tuning & Freight',
+    status: 'PLANNED',
+    percent: 2,
+    focus: 'Back-alley tuning bays, container cranes & industrial reverb',
+    summary:
+      'Warehouse garages, dyno bays, steel shipping yards, and drift-test tarmac planned to host the expanded vehicle customization suite.',
+    leadNeed: '3D Prop Artists & Audio Designers',
+    issueUrl: `${LINKS.githubRepo}/issues`,
+    x: 484,
+    y: 230,
+    w: 108,
+    h: 104,
+  },
+  {
+    id: 'canyon-hills',
+    code: 'SEC-03',
+    name: 'North Canyon Hills',
+    phase: 'Phase 03 — Outskirts',
+    status: 'NEXT UP',
+    percent: 5,
+    focus: 'Elevated overlook vistas, twisty tarmac & hillside chaparral',
+    summary:
+      'Winding canyon roads looking out over the entire basin—proving distant draw distance, atmospheric perspective, and gravel drift physics.',
+    leadNeed: 'Terrain & Physics Devs',
+    issueUrl: `${LINKS.githubRepo}/issues`,
+    x: 208,
+    y: 64,
+    w: 222,
+    h: 84,
+  },
+  {
+    id: 'desert-border',
+    code: 'SEC-06',
+    name: 'Desert Highway Border',
+    phase: 'Phase 03 — Rural',
+    status: 'PLANNED',
+    percent: 0,
+    focus: 'Particle dust plumes, sun-bleached highways & rural lighting',
+    summary:
+      'Open dusty stretches testing high-speed handling, tire-surface friction swaps, and volumetric golden-hour sunlight beyond the city grid.',
+    leadNeed: 'VFX & Surface Physics Contributors',
+    issueUrl: `${LINKS.githubRepo}/issues`,
+    x: 438,
+    y: 64,
+    w: 154,
+    h: 154,
+  },
+];
+
+export const RACE_CHECKPOINTS = [
+  { label: 'Repo & Legal Docs', done: true },
+  { label: 'Install Verifier CLI', done: true },
+  { label: 'IMG v2 Reader & Schema', done: false },
+  { label: 'First 3 Remade Cars', done: false },
+  { label: 'Playable Ganton Block', done: false },
+] as const;
+
+export const FOUNDING_SEATS: FoundingSeat[] = [
+  {
+    rank: '02',
+    role: 'Asset Pipeline Lead',
+    track: 'Python / IMG v2 Reader',
+    target: 'Open Issue #1',
+    claimUrl: `${LINKS.githubRepo}/issues`,
+  },
+  {
+    rank: '03',
+    role: 'Garage Schema Architect',
+    track: 'JSON / Tuning Slots',
+    target: 'Open Issue #2',
+    claimUrl: `${LINKS.githubRepo}/issues`,
+  },
+  {
+    rank: '04',
+    role: 'Lead 3D Vehicle Artist',
+    track: 'Blender / PBR / Rigging',
+    target: 'First Remade Car',
+    claimUrl: `${LINKS.githubRepo}/issues`,
+  },
+  {
+    rank: '05',
+    role: 'Ganton Environment Artist',
+    track: 'Architecture / Stucco PBR',
+    target: 'Block 01 Layout',
+    claimUrl: `${LINKS.githubRepo}/issues`,
+  },
+  {
+    rank: '06',
+    role: 'Audio & Foley Lead',
+    track: 'Exhausts / Weapon Foley',
+    target: 'V8 Loop & Reverb',
+    claimUrl: `${LINKS.githubRepo}/issues`,
+  },
+];
 
 export const VISION_PILLARS: VisionPillar[] = [
   {
@@ -124,9 +363,9 @@ export const CONCEPT_SHOTS: ConceptShot[] = [
     index: '01',
     title: 'Ganton Cul-de-Sac Dusk',
     location: 'Phase 02 Vertical Slice',
-    lighting: 'Blue-Hour / Sodium Vapor',
+    lighting: 'Golden Dusk / Sodium Vapor',
     caption:
-      'Rain-damp asphalt reflections, weathered stucco, overhead power lines, and a low-slung early-90s sedan framed under warm practical street lighting.',
+      'Weathered stucco, overhead power lines, rain-damp reflections, and a low-slung early-90s sedan framed under warm practical street lighting.',
     focus: 'Environment PBR & Bounce Lighting Target',
     image: conceptCuldesac,
     alt: 'Concept render of a rain-damp palm-lined residential cul-de-sac at dusk with a dark 1990s sedan under amber streetlights',
@@ -182,7 +421,7 @@ export const PIPELINE_CALLOUTS: PipelineCallout[] = [
     label: 'SURFACES',
     value: 'Physically Based Shading',
     detail:
-      'Calibrated albedo, roughness, clearcoat, and wet-asphalt reflection maps replacing flat 2004 vertex lighting.',
+      'Calibrated albedo, roughness, clearcoat, and sunlit reflection maps replacing flat 2004 vertex lighting.',
   },
   {
     index: '03',
@@ -200,6 +439,7 @@ export const ROADMAP_PHASES: RoadmapPhase[] = [
     title: 'Foundation & Asset Loader',
     subtitle: 'Read legal SA install',
     status: 'FOUNDATION',
+    percent: 65,
     summary:
       "Establish the clean-room 64-bit runtime skeleton and read-only loader that indexes dialogue, radio streams, and mission metadata directly from a player's legally owned copy.",
     deliverables: [
@@ -216,10 +456,11 @@ export const ROADMAP_PHASES: RoadmapPhase[] = [
     subtitle: '1 playable block, 3–5 remade cars, modern physics',
     status: 'ACTIVE FOCUS',
     isActive: true,
+    percent: 18,
     summary:
-      'Prove the entire feel on one iconic block before expanding the map. Lock down suspension weight, twilight PBR lighting, spatial audio, and core shooting mechanics at 60+ FPS.',
+      'Prove the entire feel on one iconic block before expanding the map. Lock down suspension weight, sunlit PBR lighting, spatial audio, and core shooting mechanics at 60+ FPS.',
     deliverables: [
-      'Fully rebuilt cul-de-sac block with wet-asphalt PBR pass',
+      'Fully rebuilt cul-de-sac block with sunlit PBR pass',
       '3–5 real-world-inspired rigged vehicles with tuning hooks',
       'Rigid-body suspension, drift weight transfer & panel deformation',
       'Spatial engine acoustics, tire slip & weapon foley vertical pass',
@@ -231,6 +472,7 @@ export const ROADMAP_PHASES: RoadmapPhase[] = [
     title: 'Open-World Expansion & Mission Scripting',
     subtitle: 'Streaming world & narrative engine',
     status: 'PLANNED',
+    percent: 0,
     summary:
       'Scale sector streaming across Los Santos and surrounding regions while wiring a faithful clean-room mission state machine paired with original voice playback.',
     deliverables: [
@@ -246,6 +488,7 @@ export const ROADMAP_PHASES: RoadmapPhase[] = [
     title: 'Community Modding & Full Car Tuning Suite',
     subtitle: 'Open schemas & deep garage tooling',
     status: 'FUTURE',
+    percent: 0,
     summary:
       'Empower the community with documented manifest formats, non-destructive plugin hooks, and a deep garage suite covering stance, gearing, aero, liveries, and exhaust acoustics.',
     deliverables: [
@@ -309,7 +552,7 @@ export const OPEN_ROLES: ContributorRole[] = [
     shortDesc:
       'Model real-world-inspired 1990s vehicles, Ganton architecture, props, and calibrated PBR surface libraries.',
     fullDesc:
-      'Rebuild the streets of Los Santos with authentic 1990s proportions, crisp topology, working door/hood rigs, clean UVs, and balanced roughness/metallic maps tuned for overcast, noon, and amber twilight lighting.',
+      'Rebuild the streets of Los Santos with authentic 1990s proportions, crisp topology, working door/hood rigs, clean UVs, and balanced roughness/metallic maps tuned for bright noon, golden afternoon, and twilight lighting.',
     skills: ['Blender', 'PBR', 'Rigging'],
     stack: ['Blender 4.x', 'Substance Painter', 'glTF 2.0', 'LOD Tooling'],
     openIssuesCount: 9,
